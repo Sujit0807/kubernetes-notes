@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+  labels:
+    group: example
+spec:
+  selector:
+    app: first-app
+    tier: backend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+    # - protocol: TCP
+    #   port: 443
+    #   targetPort: 8443
+  type: LoadBalancer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: first-app-deployment
+  labels:
+    group: example
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: first-app
+      tier: backend
+
+    # matchExpressions:
+    #   - key: app
+    #     operator: In
+    #     values:
+    #       - first-app
+    #   - key: tier
+    #     operator: In
+    #     values:
+    #       - backend
+
+    # matchExpressions:
+    #   - { key: app, operator: In, values: [first-app, second-app] }
+    #   - { key: tier, operator: In, values: [backend] }
+  template:
+    metadata:
+      labels:
+        app: first-app
+        tier: backend
+    spec:
+      containers:
+        - name: first-app-container
+          # image: sujitmali/kubernetes-intro-image:tagName
+          image: sujitmali/kubernetes-intro-image
+          imagePullPolicy: always
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            periodSeconds: 15
+            initialDelaySeconds: 5

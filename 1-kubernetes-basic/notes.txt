@@ -1,0 +1,72 @@
+===============================================================================
+Minikube is a tool that lets you run Kubernetes locally on your own machine.
+Think of it as a lightweight, single-node Kubernetes cluster that developers,
+  use for learning, testing, and local development.
+
+It runs Kubernetes inside:
+  a VM (VirtualBox, Hyperkit, etc.), or
+  a container runtime (Docker)
+===============================================================================
+- minikube start --driver=docker --> to start kubernetes cluster with minikube
+
+- minikube stop --> to stop minikube cluster
+
+- minikube status --> to check status of cluster
+
+- minikube dashboard --> to get dashboard view (url)
+
+- minikube delete --all --> to delete all minikube profiles
+
+===============================================================================
+IMPERATIVE APPROACH --> using multiple commands
+===============================================================================
+
+- kubectl create deployment <your_custom_deployment_name> --image=<dockerhub_remote_image_name>
+
+- kubectl get deployments --> will see how many deployments we have in cluster
+
+- kubectl delete deployment <your_deployment_name> --> to delete deployment
+
+- kubectl get pods --> will list pods created by deployment
+
+- kubectl delete pod <your_pod_name> --> to delete pod
+
+- kubectl expose deployment <created_custom_deployment_name> --type=<Type> --port=<PORT>
+
+  Type:
+
+  - ClusterIp --> Exposes ip internally (inside cluster) --> Default option
+
+  - NodePort --> Exposes ip --> accessible from outside of cluster
+
+  - LoadBalancer --> Generate unique ip to service and load balances traffic to pods
+
+- kubectl get services --> to list running services
+
+- kubectl delete service <service_name> --> to delete the service
+
+- minikube service <custom_deployment_name> --> provides an ip with port (no need when using cloud provider)
+
+- kubectl scale deployment/<deployment_name> --replicas=3 --> to scale pods
+
+- kubectl set image deployment/<deployment-name> <container-name>=<new_remote_image>:<tag_name> --> to update deployment, tagname is required
+
+- kubectl rollout status deployment/<deployment_name> --> to check status of updated image is rolled out or not
+
+- kubectl rollout undo deployment/<deployment_name> --> to roll back when new deployment fails
+
+- kubectl rollout history deployment/<deployment_name> --> to get history of our deployments
+
+- kubectl rollout history deployment/<deployment_name> --revision=<revision_number> --> to get details of deployments
+
+- kubectl rollout undo deployment/<deployment_name> --to-revision=<revision_number> --> rollback to specific version
+
+===============================================================================
+DECLARATIVE APPROACH --> using yaml file
+===============================================================================
+- kubectl apply -f deployment.yaml --> to run deployment object config yaml file
+- kubectl apply -f service.yaml --> to run service object config yaml file
+- kubectl delete -f deployment.yaml, service.yaml --> to delete all resources of deployment and service --> 1st way
+- kubectl delete -f deployment.yaml -f service.yaml --> to delete all resources of deployment and service --> 2nd way
+- kubectl delete -l <what_kind_of_resources>,<what_kind_of_resources> <key_name>=<key_value> --> to delete resources by labels
+    e.g kubectl delete deployments,services -l group=example
